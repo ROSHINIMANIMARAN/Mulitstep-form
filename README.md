@@ -1,70 +1,140 @@
-# Getting Started with Create React App
+📌 POC: Multi-Step Form (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A weekend React assignment demonstrating form handling, validation, step navigation, state management, and localStorage persistence.
 
-## Available Scripts
+🚀 Objective
 
-In the project directory, you can run:
+Build a 4-step multi-step form with validation, navigation, data preview, and ability to edit before submission.
 
-### `npm start`
+📂 Project Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This project contains:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Controlled form inputs using React state
 
-### `npm test`
+Step-based navigation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Validation for each step
 
-### `npm run build`
+Local Storage data backup and restoration
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Review screen before final submission
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Tailwind UI & clean layout
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+🧱 Steps in the Form
+Step	Name	Fields
+Step 1	Personal Information	Full Name, Email, Phone
+Step 2	Address Details	Address, City, State, ZIP + optional custom fields
+Step 3	Preferences	Contact Method, Newsletter Subscription, Notes
+Step 4	Review & Submit	Shows all collected data & allows edit
+🔧 Functionality Summary
+Navigation
 
-### `npm run eject`
+Next / Previous buttons move between steps
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Next disabled when input is invalid
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Submit button only in Step 4
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Can go back and edit before final submission
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Validation
 
-## Learn More
+Required fields check
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Email regex validation
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Phone must be correct length
 
-### Code Splitting
+ZIP must be numeric
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Errors displayed under inputs
 
-### Analyzing the Bundle Size
+State Management
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+All form data is stored in one state object:
 
-### Making a Progressive Web App
+{
+  step1: { name, email, phone },
+  step2: { address, city, state, zip },
+  step3: { contactMethod, newsletter, notes }
+}
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+Data is passed down to steps as props and updated centrally in the parent component.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Local Storage Usage
 
-### Deployment
+Data auto-saves on every change
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+On page refresh, previously entered values restore
 
-### `npm run build` fails to minify
+Helps maintain progress even if browser reloads
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+localStorage.setItem("formData", JSON.stringify(formData));
+const savedData = JSON.parse(localStorage.getItem("formData"));
+
+🖥 Tech Stack
+
+React + Hooks
+
+Local Storage
+
+Tailwind CSS
+
+Reusable Components
+
+📌 Folder Structure
+src/
+ ├── components/
+ │    ├── MultiStepForm.jsx      # Main wrapper and step controller
+ │    ├── Step1.jsx
+ │    ├── Step2.jsx
+ │    ├── Step3.jsx
+ │    ├── Review.jsx             # Read-only summary page
+ │    ├── ProgressBar.jsx        # Step indicator top section
+ │    └── Input.jsx              # Reusable input field component
+ │
+ ├── App.jsx
+ ├── main.jsx or index.jsx
+ └── styles + assets
+
+🔄 How the Form Works Internally
+
+MultiStepForm maintains:
+
+step → current page number
+
+formData → entire form input object
+
+Each Step receives:
+
+formData, setFormData, nextStep(), prevStep()
+
+
+Validation runs before moving next
+
+On every input change, data is:
+
+Updated in formData
+
+Saved in localStorage
+
+Step4 (Review.jsx) displays values read-only
+
+Clicking Edit returns back to step screens
+
+📗 UI & UX Notes
+
+ProgressBar shows active step visually
+
+Step turns green after completion
+
+Error messages in red under fields
+
+Buttons disable during invalid state
+
+▶ Running the Project
+npm install
+npm run dev
